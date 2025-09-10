@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WILLTOGAME - L'histoire du jeu vidéo</title>
+    <meta name="description" content="Découvrez l'histoire fascinante du jeu vidéo à travers nos articles, anecdotes et analyses rétro">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-blue': '#0ff0fc',
+                        'neon-purple': '#bc13fe',
+                        'dark-bg': '#0a0a1f',
+                        'dark-card': '#121233'
+                    },
+                    fontFamily: {
+                        'arcade': ['"Press Start 2P"', 'cursive'],
+                        'mono': ['"Roboto Mono"', 'monospace']
+                    },
+                    animation: {
+                        'neon-flicker': 'neonFlicker 2s infinite alternate',
+                        'pulse-slow': 'pulse 3s infinite'
+                    },
+                    keyframes: {
+                        neonFlicker: {
+                            '0%, 19%, 21%, 23%, 25%, 54%, 56%, 100%': {
+                                'text-shadow': `
+                                    0 0 5px #fff,
+                                    0 0 10px #fff,
+                                    0 0 15px #fff,
+                                    0 0 20px var(--tw-color-neon-blue),
+                                    0 0 35px var(--tw-color-neon-blue),
+                                    0 0 40px var(--tw-color-neon-blue),
+                                    0 0 50px var(--tw-color-neon-blue),
+                                    0 0 75px var(--tw-color-neon-blue)
+                                `,
+                                'box-shadow': `
+                                    0 0 5px #fff,
+                                    0 0 10px #fff,
+                                    0 0 15px #fff,
+                                    0 0 20px var(--tw-color-neon-blue),
+                                    0 0 35px var(--tw-color-neon-blue),
+                                    0 0 40px var(--tw-color-neon-blue)
+                                `
+                            },
+                            '20%, 24%, 55%': {
+                                'text-shadow': 'none',
+                                'box-shadow': 'none'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a1f 0%, #1a1a3a 100%);
+            min-height: 100vh;
+        }
+        .neon-border {
+            border: 1px solid #0ff0fc;
+            box-shadow: 0 0 10px #0ff0fc, inset 0 0 10px #0ff0fc;
+        }
+        .neon-text-blue {
+            color: #0ff0fc;
+            text-shadow: 0 0 5px #0ff0fc, 0 0 10px #0ff0fc;
+        }
+        .neon-text-purple {
+            color: #bc13fe;
+            text-shadow: 0 0 5px #bc13fe, 0 0 10px #bc13fe;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px #bc13fe, inset 0 0 10px #bc13fe;
+        }
+        .glow-effect {
+            transition: all 0.3s ease;
+        }
+        .glow-effect:hover {
+            text-shadow: 0 0 10px #0ff0fc, 0 0 20px #0ff0fc;
+        }
+        .comment-section {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .comment-section.active {
+            max-height: 1000px;
+        }
+        .nav-item {
+            position: relative;
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #0ff0fc;
+            transition: width 0.3s ease;
+        }
+        .nav-item:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-mono text-gray-200">
+    <!-- Header avec navigation -->
+    <header class="bg-dark-bg border-b-2 border-neon-blue shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <a href="#" class="text-2xl md:text-3xl font-arcade neon-text-blue animate-pulse-slow hover:neon-text-purple transition-colors">WILL<span class="neon-text-purple">TOGAME</span></a>
+                </div>
+                
+                <nav class="w-full md:w-auto">
+                    <ul class="flex flex-wrap justify-center space-x-1 md:space-x-4">
+                        <li class="nav-item"><a href="#" class="px-2 py-2 glow-effect neon-text-blue hover:neon-text-purple text-sm md:text-base">JEUX</a></li>
+                        <li class="nav-item"><a href="#" class="px-2 py-2 glow-effect neon-text-blue hover:neon-text-purple text-sm md:text-base">MATÉRIEL</a></li>
+                        <li class="nav-item"><a href="#" class="px-2 py-2 glow-effect neon-text-blue hover:neon-text-purple text-sm md:text-base">ICÔNES</a></li>
+                        <li class="nav-item"><a href="#" class="px-2 py-2 glow-effect neon-text-blue hover:neon-text-purple text-sm md:text-base">ACTEURS</a></li>
+                        <li class="nav-item"><a href="#" class="px-2 py-2 glow-effect neon-text-blue hover:neon-text-purple text-sm md:text-base">ENTREPRISES</a></li>
+                        <li class="nav-item"><a href="#" class="px-2 py-2 glow-effect neon-text-blue hover:neon-text-purple text-sm md:text-base">ANECDOTES</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Section principale avec contenu côte à côte -->
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Colonne principale (2/3 de largeur) -->
+            <div class="w-full lg:w-2/3">
+                <!-- Section des derniers articles -->
+                <section class="mb-12">
+                    <h2 class="text-2xl font-arcade neon-text-purple mb-6 border-b border-neon-blue pb-2">DERNIERS ARTICLES</h2>
+                    
+                    <!-- Première ligne d'articles -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- Article 1 -->
+                        <article class="bg-dark-card rounded-lg overflow-hidden neon-border article-card transition-all duration-300">
+                            <img src="https://picsum.photos/400/250?random=1" alt="L'histoire de Pac-Man" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-4">
+                                <span class="text-xs text-neon-blue uppercase">JEUX</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3 glow-effect">L'incroyable histoire de Pac-Man</h3>
+                                <p class="text-sm text-gray-400 mb-4">Découvrez comment ce petit cercle jaune est devenu une icône mondiale du jeu vidéo...</p>
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-neon-purple">Par Pierre D. • 12 Nov 2023</span>
+                                    <button onclick="toggleComments('comments-1')" class="text-neon-blue hover:text-neon-purple flex items-center">
+                                        <i class="fas fa-comment mr-1"></i> 8 commentaires
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Section commentaires -->
+                            <div id="comments-1" class="comment-section px-4 pb-4">
+                                <div class="border-t border-neon-blue pt-4 mt-4">
+                                    <h4 class="text-neon-purple mb-3">Commentaires</h4>
+                                    <div class="mb-4 p-3 bg-dark-bg rounded">
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-neon-blue">Jean24</span>
+                                            <span class="text-xs text-gray-500">Il y a 2 jours</span>
+                                        </div>
+                                        <p class="text-sm">Super article ! J'ignorais que Pac-Man s'appelait à l'origine Puck-Man au Japon.</p>
+                                    </div>
+                                    <form class="mt-4">
+                                        <textarea placeholder="Ajouter un commentaire..." class="w-full bg-dark-bg border border-neon-blue rounded p-2 text-sm text-white mb-2" rows="2"></textarea>
+                                        <button type="submit" class="bg-neon-blue text-dark-bg px-4 py-1 rounded text-sm font-semibold hover:bg-neon-purple">Publier</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <!-- Article 2 -->
+                        <article class="bg-dark-card rounded-lg overflow-hidden neon-border article-card transition-all duration-300">
+                            <img src="https://picsum.photos/400/250?random=2" alt="La NES et sa révolution" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-4">
+                                <span class="text-xs text-neon-blue uppercase">MATÉRIEL</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3 glow-effect">Comment la NES a sauvé l'industrie du jeu vidéo</h3>
+                                <p class="text-sm text-gray-400 mb-4">Retour sur la console qui a relancé le marché après le krach de 1983...</p>
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-neon-purple">Par Marie L. • 10 Nov 2023</span>
+                                    <button onclick="toggleComments('comments-2')" class="text-neon-blue hover:text-neon-purple flex items-center">
+                                        <i class="fas fa-comment mr-1"></i> 14 commentaires
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Section commentaires -->
+                            <div id="comments-2" class="comment-section px-4 pb-4">
+                                <div class="border-t border-neon-blue pt-4 mt-4">
+                                    <h4 class="text-neon-purple mb-3">Commentaires</h4>
+                                    <form class="mt-4">
+                                        <textarea placeholder="Ajouter un commentaire..." class="w-full bg-dark-bg border border-neon-blue rounded p-2 text-sm text-white mb-2" rows="2"></textarea>
+                                        <button type="submit" class="bg-neon-blue text-dark-bg px-4 py-1 rounded text-sm font-semibold hover:bg-neon-purple">Publier</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    
+                    <!-- Deuxième ligne d'articles -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- Article 3 -->
+                        <article class="bg-dark-card rounded-lg overflow-hidden neon-border article-card transition-all duration-300">
+                            <img src="https://picsum.photos/400/250?random=3" alt="Shigeru Miyamoto" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-4">
+                                <span class="text-xs text-neon-blue uppercase">ICÔNES</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3 glow-effect">Shigeru Miyamoto : Le père de Mario et Zelda</h3>
+                                <p class="text-sm text-gray-400 mb-4">Portrait du visionnaire qui a créé certains des jeux les plus influents de l'histoire...</p>
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-neon-purple">Par Thomas M. • 8 Nov 2023</span>
+                                    <button onclick="toggleComments('comments-3')" class="text-neon-blue hover:text-neon-purple flex items-center">
+                                        <i class="fas fa-comment mr-1"></i> 22 commentaires
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Section commentaires -->
+                            <div id="comments-3" class="comment-section px-4 pb-4">
+                                <div class="border-t border-neon-blue pt-4 mt-4">
+                                    <h4 class="text-neon-purple mb-3">Commentaires</h4>
+                                    <div class="mb-4 p-3 bg-dark-bg rounded">
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-neon-blue">RetroGamer87</span>
+                                            <span class="text-xs text-gray-500">Il y a 5 jours</span>
+                                        </div>
+                                        <p class="text-sm">Miyamoto est un véritable génie. Sans lui, le jeu vidéo ne serait pas ce qu'il est aujourd'hui.</p>
+                                    </div>
+                                    <div class="mb-4 p-3 bg-dark-bg rounded">
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-neon-blue">ZeldaFan</span>
+                                            <span class="text-xs text-gray-500">Il y a 3 jours</span>
+                                        </div>
+                                        <p class="text-sm">J'adorerais une interview exclusive avec lui !</p>
+                                    </div>
+                                    <form class="mt-4">
+                                        <textarea placeholder="Ajouter un commentaire..." class="w-full bg-dark-bg border border-neon-blue rounded p-2 text-sm text-white mb-2" rows="2"></textarea>
+                                        <button type="submit" class="bg-neon-blue text-dark-bg px-4 py-1 rounded text-sm font-semibold hover:bg-neon-purple">Publier</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <!-- Article 4 -->
+                        <article class="bg-dark-card rounded-lg overflow-hidden neon-border article-card transition-all duration-300">
+                            <img src="https://picsum.photos/400/250?random=4" alt="Sonic vs Mario" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-4">
+                                <span class="text-xs text-neon-blue uppercase">ENTREPRISES</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3 glow-effect">La guerre des mascottes : Sonic contre Mario</h3>
+                                <p class="text-sm text-gray-400 mb-4">Comment Sega a créé Sonic pour concurrencer le plombier de Nintendo...</p>
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-neon-purple">Par Sophie T. • 5 Nov 2023</span>
+                                    <button onclick="toggleComments('comments-4')" class="text-neon-blue hover:text-neon-purple flex items-center">
+                                        <i class="fas fa-comment mr-1"></i> 17 commentaires
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Section commentaires -->
+                            <div id="comments-4" class="comment-section px-4 pb-4">
+                                <div class="border-t border-neon-blue pt-4 mt-4">
+                                    <h4 class="text-neon-purple mb-3">Commentaires</h4>
+                                    <form class="mt-4">
+                                        <textarea placeholder="Ajouter un commentaire..." class="w-full bg-dark-bg border border-neon-blue rounded p-2 text-sm text-white mb-2" rows="2"></textarea>
+                                        <button type="submit" class="bg-neon-blue text-dark-bg px-4 py-1 rounded text-sm font-semibold hover:bg-neon-purple">Publier</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    
+                    <!-- Troisième ligne d'articles -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Article 5 -->
+                        <article class="bg-dark-card rounded-lg overflow-hidden neon-border article-card transition-all duration-300">
+                            <img src="https://picsum.photos/400/250?random=5" alt="L'évolution des graphismes" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-4">
+                                <span class="text-xs text-neon-blue uppercase">MATÉRIEL</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3 glow-effect">L'évolution des graphismes de 8-bit à la 3D</h3>
+                                <p class="text-sm text-gray-400 mb-4">Comment les progrès technologiques ont transformé l'apparence des jeux vidéo...</p>
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-neon-purple">Par Lucas R. • 3 Nov 2023</span>
+                                    <button onclick="toggleComments('comments-5')" class="text-neon-blue hover:text-neon-purple flex items-center">
+                                        <i class="fas fa-comment mr-1"></i> 11 commentaires
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Section commentaires -->
+                            <div id="comments-5" class="comment-section px-4 pb-4">
+                                <div class="border-t border-neon-blue pt-4 mt-4">
+                                    <h4 class="text-neon-purple mb-3">Commentaires</h4>
+                                    <form class="mt-4">
+                                        <textarea placeholder="Ajouter un commentaire..." class="w-full bg-dark-bg border border-neon-blue rounded p-2 text-sm text-white mb-2" rows="2"></textarea>
+                                        <button type="submit" class="bg-neon-blue text-dark-bg px-4 py-1 rounded text-sm font-semibold hover:bg-neon-purple">Publier</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <!-- Article 6 -->
+                        <article class="bg-dark-card rounded-lg overflow-hidden neon-border article-card transition-all duration-300">
+                            <img src="https://picsum.photos/400/250?random=6" alt="Les jeux de sport" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-4">
+                                <span class="text-xs text-neon-blue uppercase">JEUX</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3 glow-effect">L'histoire des jeux de sport : de Pong à FIFA</h3>
+                                <p class="text-sm text-gray-400 mb-4">Comment les jeux sportifs ont évolué pour devenir des simulations ultra-réalistes...</p>
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-neon-purple">Par Emma C. • 1 Nov 2023</span>
+                                    <button onclick="toggleComments('comments-6')" class="text-neon-blue hover:text-neon-purple flex items-center">
+                                        <i class="fas fa-comment mr-1"></i> 9 commentaires
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Section commentaires -->
+                            <div id="comments-6" class="comment-section px-4 pb-4">
+                                <div class="border-t border-neon-blue pt-4 mt-4">
+                                    <h4 class="text-neon-purple mb-3">Commentaires</h4>
+                                    <form class="mt-4">
+                                        <textarea placeholder="Ajouter un commentaire..." class="w-full bg-dark-bg border border-neon-blue rounded p-2 text-sm text-white mb-2" rows="2"></textarea>
+                                        <button type="submit" class="bg-neon-blue text-dark-bg px-4 py-1 rounded text-sm font-semibold hover:bg-neon-purple">Publier</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sidebar (1/3 de largeur) -->
+            <div class="w-full lg:w-1/3">
+                <!-- Section articles populaires par catégorie -->
+                <section class="bg-dark-card rounded-lg neon-border p-6 mb-8">
+                    <h2 class="text-xl font-arcade neon-text-purple mb-6 text-center">ARTICLES POPULAIRES</h2>
+                    
+                    <div class="grid grid-cols-1 gap-6">
+                        <!-- Catégorie JEUX -->
+                        <div>
+                            <h3 class="text-lg neon-text-blue mb-3 border-b border-neon-purple pb-1">JEUX</h3>
+                            <ul class="space-y-2">
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>La genèse de Street Fighter II et son impact sur les jeux de combat</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>Comment Doom a révolutionné le FPS dans les années 90</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>Tetris : du jeu soviétique au phénomène mondial</span>
+                                </a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Catégorie MATÉRIEL -->
+                        <div>
+                            <h3 class="text-lg neon-text-blue mb-3 border-b border-neon-purple pb-1">MATÉRIEL</h3>
+                            <ul class="space-y-2">
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>La Game Boy : comment elle a dominé le marché portable</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>L'échec de la Virtual Boy de Nintendo</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>L'évolution des manettes de jeux à travers les décennies</span>
+                                </a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Catégorie ICÔNES -->
+                        <div>
+                            <h3 class="text-lg neon-text-blue mb-3 border-b border-neon-purple pb-1">ICÔNES</h3>
+                            <ul class="space-y-2">
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>Hideo Kojima : le visionnaire derrière Metal Gear Solid</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>La création de Lara Croft et son impact culturel</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>Les voix légendaires derrière les personnages de jeux vidéo</span>
+                                </a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Catégorie ACTEURS -->
+                        <div>
+                            <h3 class="text-lg neon-text-blue mb-3 border-b border-neon-purple pb-1">ACTEURS</h3>
+                            <ul class="space-y-2">
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>Nolan Bushnell : le fondateur d'Atari</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>Ken and Roberta Williams : les pionniers de Sierra On-Line</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>Les développeurs indépendants qui ont marqué l'histoire</span>
+                                </a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Catégorie ENTREPRISES -->
+                        <div>
+                            <h3 class="text-lg neon-text-blue mb-3 border-b border-neon-purple pb-1">ENTREPRISES</h3>
+                            <ul class="space-y-2">
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>La chute d'Atari : leçons du premier krach du jeu vidéo</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>La stratégie qui a fait de Nintendo un géant mondial</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>L'ascension de Sony dans l'industrie avec la PlayStation</span>
+                                </a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Catégorie ANECDOTES -->
+                        <div>
+                            <h3 class="text-lg neon-text-blue mb-3 border-b border-neon-purple pb-1">ANECDOTES</h3>
+                            <ul class="space-y-2">
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>L'histoire secrète d'Easter Eggs dans les jeux vidéo</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>Les mythes urbains les plus célèbres du jeu vidéo</span>
+                                </a></li>
+                                <li><a href="#" class="text-gray-300 hover:text-neon-blue text-sm flex items-start">
+                                    <span class="text-neon-purple mr-2">›</span>
+                                    <span>Erreurs et bugs devenus célèbres dans l'histoire du jeu vidéo</span>
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Newsletter -->
+                <section class="bg-dark-card rounded-lg neon-border p-6 mb-8 text-center">
+                    <h2 class="text-xl font-arcade neon-text-purple mb-4">NE MANQUEZ AUCUN ARTICLE</h2>
+                    <p class="text-gray-400 mb-4 text-sm">Inscrivez-vous à notre newsletter pour recevoir les derniers articles sur l'histoire du jeu vidéo</p>
+                    <form class="flex flex-col justify-center items-center space-y-4">
+                        <input type="email" placeholder="Votre email" class="bg-dark-bg border border-neon-blue rounded px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-neon-purple w-full">
+                        <button type="submit" class="bg-neon-blue text-dark-bg px-6 py-2 rounded font-semibold hover:bg-neon-purple transition-colors w-full">S'abonner</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark-bg border-t-2 border-neon-purple py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-arcade neon-text-blue mb-4">WILLTOGAME</h3>
+                    <p class="text-sm text-gray-400">Plongez dans l'histoire fascinante du jeu vidéo à travers nos articles, dossiers et anecdotes.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-neon-purple mb-4">CATÉGORIES</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-neon-blue text-sm">Jeux</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-neon-blue text-sm">Matériel</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-neon-blue text-sm">Icônes</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-neon-blue text-sm">Acteurs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-neon-blue text-sm">Entreprises</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-neon-blue text-sm">Anecdotes</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-neon-purple mb-4">SUIVEZ-NOUS</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-2xl text-neon-blue hover:text-neon-purple"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-2xl text-neon-blue hover:text-neon-purple"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-2xl text-neon-blue hover:text-neon-purple"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-2xl text-neon-blue hover:text-neon-purple"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-neon-blue mt-8 pt-8 text-center text-sm text-gray-500">
+                <p>© 2023 WILLTOGAME - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Fonction pour basculer l'affichage des commentaires
+        function toggleComments(id) {
+            const commentSection = document.getElementById(id);
+            commentSection.classList.toggle('active');
+        }
+        
+        // Données des articles
+        const articles = [
+            {
+                id: 1,
+                category: "JEUX",
+                title: "L'incroyable histoire de Pac-Man",
+                excerpt: "Découvrez comment ce petit cercle jaune est devenu une icône mondiale du jeu vidéo...",
+                author: "Pierre D.",
+                date: "12 Nov 2023",
+                comments: 8,
+                image: "https://picsum.photos/400/250?random=1"
+            },
+            {
+                id: 2,
+                category: "MATÉRIEL",
+                title: "Comment la NES a sauvé l'industrie du jeu vidéo",
+                excerpt: "Retour sur la console qui a relancé le marché après le krach de 1983...",
+                author: "Marie L.",
+                date: "10 Nov 2023",
+                comments: 14,
+                image: "https://picsum.photos/400/250?random=2"
+            },
+            {
+                id: 3,
+                category: "ICÔNES",
+                title: "Shigeru Miyamoto : Le père de Mario et Zelda",
+                excerpt: "Portrait du visionnaire qui a créé certains des jeux les plus influents de l'histoire...",
+                author: "Thomas M.",
+                date: "8 Nov 2023",
+                comments: 22,
+                image: "https://picsum.photos/400/250?random=3"
+            },
+            {
+                id: 4,
+                category: "ENTREPRISES",
+                title: "La guerre des mascottes : Sonic contre Mario",
+                excerpt: "Comment Sega a créé Sonic pour concurrencer le plombier de Nintendo...",
+                author: "Sophie T.",
+                date: "5 Nov 2023",
+                comments: 17,
+                image: "https://picsum.photos/400/250?random=4"
+            },
+            {
+                id: 5,
+                category: "MATÉRIEL",
+                title: "L'évolution des graphismes de 8-bit à la 3D",
+                excerpt: "Comment les progrès technologiques ont transformé l'apparence des jeux vidéo...",
+                author: "Lucas R.",
+                date: "3 Nov 2023",
+                comments: 11,
+                image: "https://picsum.photos/400/250?random=5"
+            },
+            {
+                id: 6,
+                category: "JEUX",
+                title: "L'histoire des jeux de sport : de Pong à FIFA",
+                excerpt: "Comment les jeux sportifs ont évolué pour devenir des simulations ultra-réalistes...",
+                author: "Emma C.",
+                date: "1 Nov 2023",
+                comments: 9,
+                image: "https://picsum.photos/400/250?random=6"
+            }
+        ];
+    </script>
+</body>
+</html>
